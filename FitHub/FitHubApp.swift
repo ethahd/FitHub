@@ -6,14 +6,23 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct FitHubApp: App {
     var body: some Scene {
         WindowGroup {
-            WorkoutsView()
+            ContentView()
         }
+        .modelContainer(for: [
+            MainWorkout.self,
+            WorkoutClass.self,
+            Exercise.self,
+            ExerciseSet.self
+        ])
     }
 }
+
+
 
 

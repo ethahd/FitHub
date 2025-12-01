@@ -13,7 +13,6 @@ final class HealthKitService {
     static let shared = HealthKitService()
     private let store = HKHealthStore()
 
-    // MARK: Authorization
     func requestAuthorization() async throws {
         guard HKHealthStore.isHealthDataAvailable() else { return }
         let readTypes: Set<HKObjectType> = [
@@ -26,7 +25,6 @@ final class HealthKitService {
         try await store.requestAuthorization(toShare: [], read: readTypes)
     }
 
-    // MARK: Fetch recent workouts
     func fetchRecentWorkouts(days: Int = 14) async throws -> [HKWorkout] {
         let type = HKObjectType.workoutType()
         let start = Calendar.current.date(byAdding: .day, value: -days, to: Date())!
@@ -45,7 +43,6 @@ final class HealthKitService {
         }
     }
 
-    // MARK: Summarize one workout into display-friendly fields
     func summarize(workout: HKWorkout) async -> WorkoutSummary {
         let id = workout.uuid.uuidString
         let activity = Int(workout.workoutActivityType.rawValue)  // UInt -> Int
@@ -81,7 +78,6 @@ final class HealthKitService {
         )
     }
 
-    // MARK: - Helpers (statistics queries)
     private func sumQuantity(_ id: HKQuantityTypeIdentifier, in workout: HKWorkout) async throws -> Double {
         let type = HKObjectType.quantityType(forIdentifier: id)!
         return try await withCheckedThrowingContinuation { cont in

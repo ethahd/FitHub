@@ -9,7 +9,7 @@ import Foundation
 import Observation
 
 @Observable
-final class WorkoutsViewModel {
+final class WorkoutsViewModels {
     var summaries: [WorkoutSummary] = []
     var loading = false
     var errorMessage: String? = nil

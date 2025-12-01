@@ -16,7 +16,6 @@ final class SyncService {
         let type = HKObjectType.workoutType()
         let obs = HKObserverQuery(sampleType: type, predicate: nil) { _, _, error in
             guard error == nil else { return }
-            // HealthKit notifies your app that workouts changed; trigger a refresh.
             onChange()
         }
         store.execute(obs)
